@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Bingo!</title>
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/material_icons.css">
+	</head>
+	<body>
+		<header>
+			<span id="title">Bingo!</span>
+			<div class="header-actions">
+				<button class="icon-btn" onclick="toggleFullscreen()">⛶ Tela cheia</button>
+				<button class="icon-btn" onclick="repeatLast()">🔁 Último</button>
+				<button class="icon-btn" onclick="repeatAll()">📢 Todos</button>
+				<button class="icon-btn danger" onclick="reset()">⟳ Novo jogo</button>
+			</div>
+		</header>
+		 
+		<!-- <button onclick="newNum();" class="btn" id="caller">P&oacute;rximo N&uacute;mero</button> -->
+	<div class="main">
+
+		<div class="top">
+			<div class="card" id="lastNum" onclick="newNum()">
+			<h1>Começar</h1>
+			<h2>Clique aqui para um novo jogo</h2>
+			</div>
+
+			<div class="card-long">
+			<h2>Números sorteados:</h2>
+			<p id="nums"></p>
+			</div>
+		</div>
+
+		<div class="bingo-board" id="bingoBoard"></div>
+
+	</div>
+
+
+		<script src="js/script.js"></script>
+	</body>
+</html>

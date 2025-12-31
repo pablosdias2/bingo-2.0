@@ -1,0 +1,241 @@
+html{
+	font-family: Arial;
+}
+body{
+	height: 100vh;
+	padding: 0;
+	margin: 0;
+	background-color: #000;
+}
+header{
+	background-color: #4caf50;
+	padding: 0px;
+	font-family: 'arial black';
+	text-align: center;
+	text-transform: uppercase;
+	font-size: 70px;
+	color: white;
+	text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+	letter-spacing: -5px;
+	border: 5px solid black;
+}
+.main {
+  max-width: 2200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.btn{
+	background-color: #84F959;
+	height: 50px;
+	width: 50px;
+	line-height: 40px;
+	padding: 10px;
+	margin: 5px;
+	font-family: Arial;
+	color: white;
+	font-size: 20px;
+	text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+	border: none;
+	border-radius: 5px;
+	box-shadow: 1px 1px 5px 0px rgba(0,0,0,0.6);
+	float: right;
+
+}
+.btn:hover{
+	cursor: pointer;
+	background-color: #67F533;
+}
+.btn:focus{
+	outline: none;
+}
+.btn[disabled]{
+	background-color: lightgrey;
+}
+.container{
+	width: 100%;
+}
+.card{
+	display: block;
+	float: left;
+	box-sizing: border-box;
+	width: 35%;
+	padding: 10px 10px 100px 10px;
+	background-color: white;
+	height: 260px;
+	user-select: none;
+	border: 5px solid black;
+}
+.card p{
+	margin: 1px;
+}
+.card:nth-child(odd){
+	background-color: #4caf50;
+	color: white;
+}
+.card:nth-child(even){
+	background-color: #aaa;
+}
+.card h1, .card h2, .card h3, .card-long h2{
+	text-align: center;
+	margin: 0;
+}
+.card h1{
+	border: 5px solid black;
+	background-color: white;
+	color: black;
+}
+.card p, .card-long p{
+	font-size: 30px;
+	font-weight: bold;
+	text-align: center;
+}
+.card-long{
+	width: 65%;
+	display: block;
+	float: left;
+	box-sizing: border-box;
+	padding: 10px 10px 100px 10px;
+	background-color: white;
+	height: 260px;
+	border: 5px solid black;
+
+}
+#lastNum {
+  position: relative;
+  overflow: hidden;   /* 🔥 ESSENCIAL */
+  height: 320px;
+  background-color: white !important;
+  color: black;
+  z-index: 2;
+}
+
+
+#lastNum h1{
+	font-size:50px;
+}
+
+#lastNum:hover p{
+	animation: brilhar 2s infinite;
+}
+@keyframes brilhar{
+	0%{
+		font-size: 650%;
+	}
+	50%{
+		font-size: 800%;
+	}
+	100%{
+		font-size: 650%;
+	}
+}
+
+#lastNum:hover{
+	cursor: pointer;
+}
+.bingo-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+
+  margin-top: 30px;
+  padding: 20px;
+
+  border-top: 4px solid #4caf50;
+  background: #111;
+
+  position: relative;
+  z-index: 1;
+}
+
+.bingo-number {
+  background: #222;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px 0;
+  border-radius: 8px;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+/* Bola do último número */
+#lastNum p {
+  position: relative;
+  z-index: 2;
+
+  background: radial-gradient(circle at top, #fff, #fbc02d);
+  color: #000;
+  font-size: 5.5rem;
+  font-weight: bold;
+
+  width: 160px;
+  height: 160px;
+  line-height: 160px;
+
+  border-radius: 50%;
+  margin: 15px auto 0;
+
+  box-shadow:
+    inset -8px -8px 15px rgba(0,0,0,0.3),
+    inset 8px 8px 15px rgba(255,255,255,0.5),
+    0 0 18px rgba(251,192,45,0.8);
+
+  animation: bingoBallIn 0.6s ease-out;
+}
+
+
+/* Entrada da bola */
+@keyframes bingoBallIn {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2) rotate(360deg);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.bingo-number.active {
+  background: #00e676;
+  color: #000;
+  transform: scale(1.2);
+  animation: flash 0.6s ease-in-out;
+  box-shadow: 0 0 20px #00e676;
+}
+
+
+@keyframes flash {
+  0% { background: #fff; }
+  50% { background: #00e676; }
+  100% { background: #00e676; }
+}
+:fullscreen body {
+  background: #000;
+}
+
+:fullscreen header {
+  font-size: 90px;
+}
+
+:fullscreen .bingo-number {
+  font-size: 28px;
+  padding: 22px 0;
+}
+
+:fullscreen #lastNum p {
+  width: 220px;
+  height: 220px;
+  line-height: 220px;
+  font-size: 7rem;
+}
